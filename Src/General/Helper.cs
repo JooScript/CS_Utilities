@@ -15,6 +15,9 @@ public static class Helper
     public static string RemoveWhiteSpaces(this string value)
         => Regex.Replace(value, @"\s+", string.Empty);
 
+    public static string EmptyIfNull(this string? value)
+        => string.IsNullOrWhiteSpace(value) ? string.Empty : value;
+
     public static int GetSizeInBytes(string value)
         => Encoding.UTF8.GetByteCount(value);
 
