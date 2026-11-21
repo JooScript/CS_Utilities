@@ -12,6 +12,12 @@ namespace Utils.General;
 
 public static class Helper
 {
+    public static bool IsFutureDate(this DateTime date)
+        => date.Date > DateTime.Now;
+
+    public static bool IsFutureDate(this DateOnly date)
+        => date > DateOnly.FromDateTime(DateTime.Now);
+
     public static string RemoveWhiteSpaces(this string value)
         => Regex.Replace(value, @"\s+", string.Empty);
 
