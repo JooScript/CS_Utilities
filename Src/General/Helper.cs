@@ -12,6 +12,9 @@ namespace Utils.General;
 
 public static class Helper
 {
+    public static string? JoinOrNull(this IEnumerable<string>? values, string separator = ", ")
+        => values is not null && values.Any() ? string.Join(separator, values) : null;
+
     public static bool IsFutureDate(this DateTime date)
         => date.Date > DateTime.Now;
 
